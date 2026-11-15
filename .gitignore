@@ -189,3 +189,5 @@ cython_debug/
 
 # PyPI configuration file
 .pypirc
+# Modelos entrenados (se regeneran con notebooks/5.0 o python -m olist_rop.modeling.train)
+/models/*.joblib

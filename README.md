@@ -14,7 +14,7 @@ Investigación en Data Science — 8vo. trimestre. Equipo: Catu Mux, Ochoa, Garc
 | `2.0-eq-clasificacion-tipos-de-datos` | Clasificación de las 56 columnas por tipo estadístico y rol frente a `lead_time_dias` (catálogo en `olist_rop/data_catalog.py`) y auditoría de fuga de información con prueba empírica en XGBoost |
 | `3.0-eq-eda-visual-por-tipo` | EDA visual por tipo de dato contra `lead_time_dias` (21 figuras en `reports/figures/3.0_*`) y hallazgos para FE/modelado/ROP |
 | `4.0-eq-feature-engineering-anti-fuga` | 52 variables sin fuga (historiales point-in-time suavizados, log, cíclicas, carga), pruebas de fuerza bruta y truncamiento, 11 figuras; salida en `data/processed/` |
-| 5.0 (pendiente) | Modelado RL / RF / XGBoost |
+| `5.0-eq-modelado-champion-provisional` | Lineal / Random Forest / XGBoost en regresión (`y_log`) y clasificación (`tarde`), purga de etiquetas, backtest; champions provisionales en `models/` |
 | 6.0 (pendiente) | Simulación ROP clásico vs dinámico |
 
 ## Organización del proyecto (cookiecutter-data-science v2)
