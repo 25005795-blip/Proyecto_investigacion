@@ -1,0 +1,32 @@
+[build-system]
+requires = ["flit_core >=3.2,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "olist_rop"
+version = "0.0.1"
+description = "Prediccion de entregas tardias (Olist) y punto de reorden dinamico vs clasico mediante simulacion"
+authors = [
+  { name = "Catu, Ochoa, Garcia" },
+]
+
+readme = "README.md"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    
+]
+requires-python = "~=3.13.0"
+
+
+[tool.ruff]
+line-length = 99
+src = ["olist_rop"]
+include = ["pyproject.toml", "olist_rop/**/*.py"]
+
+[tool.ruff.lint]
+extend-select = ["I"]  # Add import sorting
+
+[tool.ruff.lint.isort]
+known-first-party = ["olist_rop"]
+force-sort-within-sections = true
+

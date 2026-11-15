@@ -1,0 +1,7 @@
+modelo,ROC-AUC,PR-AUC,Brier,LogLoss,Tasa_real,Tasa_predicha_media,Lift_top10%
+Base: prevalencia (train),0.5,0.0661,0.0623,0.2474,0.0661,0.0903,0.1777
+Base: tasa histórica del vendedor,0.5569,0.0814,0.0624,0.2463,0.0661,0.0833,1.3167
+Regresión logística (validación),0.7425,0.1428,0.0544,0.2114,0.0534,0.1097,3.0013
+Regresión logística (prueba),0.6582,0.1106,0.0719,0.266,0.0661,0.1356,1.8079
+Gradient boosting (validación),0.7343,0.1484,0.0484,0.1898,0.0534,0.0582,3.1436
+Gradient boosting (prueba),0.7037,0.1128,0.0635,0.2358,0.0661,0.0789,1.7765
