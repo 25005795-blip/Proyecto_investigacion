@@ -15,7 +15,10 @@ Investigación en Data Science — 8vo. trimestre. Equipo: Catu Mux, Ochoa, Garc
 | `3.0-eq-eda-visual-por-tipo` | EDA visual por tipo de dato contra `lead_time_dias` (21 figuras en `reports/figures/3.0_*`) y hallazgos para FE/modelado/ROP |
 | `4.0-eq-feature-engineering-anti-fuga` | 52 variables sin fuga (historiales point-in-time suavizados, log, cíclicas, carga), pruebas de fuerza bruta y truncamiento, 11 figuras; salida en `data/processed/` |
 | `5.0-eq-modelado-champion-provisional` | Lineal / Random Forest / XGBoost en regresión (`y_log`) y clasificación (`tarde`), purga de etiquetas, backtest; champions provisionales en `models/` |
-| 6.0 (pendiente) | Simulación ROP clásico vs dinámico |
+| `6.0-eq-seleccion-productos-simulacion` | Selección de 15 categorías simulables (Syntetos–Boylan, volumen, continuidad, datos de lead time), número de réplicas y poder estadístico |
+| `7.0-eq-insumos-simulacion` | Modelo de variabilidad (residuos fuera de muestra), lead time por categoría-día para cada política, pronóstico de demanda común, corte por censura (12-ago-2018) |
+| `8.0-eq-simulacion-montecarlo` | 714,000 réplicas Monte Carlo (17 categorías × 3 políticas × 7 z × 2 Q × 1,000), controles de calidad y lectura preliminar; base en `data/processed/simulacion_replicas.parquet` |
+| 9.0 (pendiente) | Pruebas de hipótesis a igual inventario, precisión vs objetivo, costos y sensibilidad |
 
 ## Organización del proyecto (cookiecutter-data-science v2)
 
