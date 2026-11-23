@@ -1,0 +1,19 @@
+# Protocolo preregistrado — Etapa 2 (22-nov-2026)
+
+Documento completo: `notebooks/10.0-eq-protocolo-etapa2.ipynb`.
+Constantes congeladas: `olist_rop/protocolo.py`.
+
+## Resumen
+- **H1:** para alcanzar 95 % de servicio por ciclo, el ROP dinámico requiere menos inventario promedio que el clásico.
+- **Métrica principal:** reducción (%) de Inv95 = (Inv95 clásica − Inv95 dinámica) / Inv95 clásica, por categoría y bloque.
+- **Prueba principal:** modelo mixto Reducción ~ 1 + (1 | categoría), unilateral, α = 0.05.
+  Robustez: Wilcoxon sobre promedios por categoría (n = 17), bootstrap de categorías, efecto fijo de bloque.
+- **Unidades:** 17 categorías elegibles con datos de jul–dic 2017 (sensibilidad: categoría × región del vendedor).
+- **Validación cruzada temporal:** pliegues internos de predicción I1–I3 y de simulación S1–S2 en 2017
+  (embargo en diciembre de 2017); bloques de evaluación B1–B4 en 2018, con reentrenamiento y sin reajuste.
+- **Diseño principal:** Q = 14 días (Q = 7 como sensibilidad), z ∈ {0 … 3.0}, 1,000 réplicas, números aleatorios comunes.
+- **Secundarias (Holm):** cumplimiento operativo con z calibrado, reducción al 90 % y 98 %, quiebres y fill rate,
+  costo, control de fórmula (clásica con la misma fórmula) y clásica móvil.
+- Los notebooks 5.0–9.0 se reportan como análisis exploratorio.
+
+Cualquier cambio posterior a este commit se documenta como desviación del protocolo.

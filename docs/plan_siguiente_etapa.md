@@ -1,5 +1,7 @@
 # Plan para la siguiente etapa (acordado el 17-nov-2026, pendiente de ejecutar)
 
+> **Actualización 22-nov-2026:** este plan fue reemplazado por el protocolo preregistrado (`docs/protocolo_etapa2.md`).
+
 Estado al cierre: notebooks 1.0–9.0 terminados. H1 no se rechaza en el diseño principal
 (Q = 14 d, 15 categorías, p Holm = 0.16); significativa con Q = 7 d y frente a la clásica móvil.
 Resumen para el equipo: `reports/Resumen_avance_ROP_dinamico.docx`.
