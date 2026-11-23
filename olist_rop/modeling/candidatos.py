@@ -203,7 +203,8 @@ class Candidato:
             Xc = X.copy()
             Xc[self.cat] = Xc[self.cat].astype(str)
             self.modelo_ = CatBoostRegressor(loss_function="RMSEWithUncertainty", verbose=0, random_seed=SEMILLA,
-                                             thread_count=-1, cat_features=self.cat, **self.hp)
+                                             thread_count=-1, cat_features=self.cat, allow_writing_files=False,
+                                             **self.hp)
             self.modelo_.fit(Xc, y, sample_weight=w)
         elif fam == "ngboost":
             from ngboost import NGBRegressor
