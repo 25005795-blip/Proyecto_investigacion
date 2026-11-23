@@ -24,3 +24,6 @@ Cualquier cambio posterior a este commit se documenta como desviación del proto
 |---|---|---|---|---|
 | 22-nov-2026 | Agregado al paso 2 | Candidatos con objetivo relativo a la promesa: log(lead time) − log(plazo prometido) | En los pliegues de 2017, la regla "plazo × razón" supera a los modelos de ML con configuración fija (notebook 11.0); los modelos se anclan al nivel del periodo anterior | Sí (solo se usaron pliegues de 2017) |
 | 22-nov-2026 | Agregado a pasos 2 y 3 | La regla "plazo × razón" se agrega como línea base a superar en el paso 2 y como política de referencia en el paso 3 | Es la mejor línea base de 2017 | Sí |
+| 22-nov-2026 | Desviación (cómputo) | NGBoost: 12 configuraciones en lugar de 60 | ~1.5 min por configuración con 50 árboles en la prueba de humo; 60 configuraciones serían > 10 h | Sí |
+| 22-nov-2026 | Desviación (cómputo) | Tope de tiempo por familia (15–90 min, ver `busqueda.py`); las familias lentas (CatBoost, NGBoost, redes) pueden completar menos configuraciones que el presupuesto. Se reporta el número real | Acotar el cómputo total en CPU sin GPU | Sí |
+| 22-nov-2026 | Agregado al paso 2 | Hiperparámetros comunes a todas las familias: objetivo (abs/rel), peso por antigüedad (vida media 30–240 d) y ventana (180/365 d) | Previstos en el protocolo; se concretan los valores | Sí |
