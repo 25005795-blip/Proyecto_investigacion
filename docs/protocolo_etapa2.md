@@ -17,3 +17,10 @@ Constantes congeladas: `olist_rop/protocolo.py`.
 - Los notebooks 5.0–9.0 se reportan como análisis exploratorio.
 
 Cualquier cambio posterior a este commit se documenta como desviación del protocolo.
+
+## Registro de agregados y desviaciones
+
+| Fecha | Tipo | Cambio | Motivo | ¿Antes de evaluar 2018? |
+|---|---|---|---|---|
+| 22-nov-2026 | Agregado al paso 2 | Candidatos con objetivo relativo a la promesa: log(lead time) − log(plazo prometido) | En los pliegues de 2017, la regla "plazo × razón" supera a los modelos de ML con configuración fija (notebook 11.0); los modelos se anclan al nivel del periodo anterior | Sí (solo se usaron pliegues de 2017) |
+| 22-nov-2026 | Agregado a pasos 2 y 3 | La regla "plazo × razón" se agrega como línea base a superar en el paso 2 y como política de referencia en el paso 3 | Es la mejor línea base de 2017 | Sí |

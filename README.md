@@ -19,6 +19,8 @@ Investigación en Data Science — 8vo. trimestre. Equipo: Catu Mux, Ochoa, Garc
 | `7.0-eq-insumos-simulacion` | Modelo de variabilidad (residuos fuera de muestra), lead time por categoría-día para cada política, pronóstico de demanda común, corte por censura (12-ago-2018) |
 | `8.0-eq-simulacion-montecarlo` | 714,000 réplicas Monte Carlo (17 categorías × 3 políticas × 7 z × 2 Q × 1,000), controles de calidad y lectura preliminar; base en `data/processed/simulacion_replicas.parquet` |
 | `9.0-eq-pruebas-hipotesis` | H1 a igual inventario (Wilcoxon + Holm, IC bootstrap), precisión vs servicio objetivo, costo total en 12 escenarios y sensibilidad (Q, panel, referencia) |
+| `10.0-eq-protocolo-etapa2` | Protocolo preregistrado de la etapa 2: H1 = inventario necesario para 95 % de servicio, validación cruzada temporal en tres niveles, 17 categorías |
+| `11.0-eq-validacion-temporal-linea-base` | Paso 1: módulo de validación cruzada temporal (`olist_rop/modeling/cv.py`) y línea base en los pliegues de 2017 |
 
 ## Organización del proyecto (cookiecutter-data-science v2)
 

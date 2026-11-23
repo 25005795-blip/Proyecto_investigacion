@@ -55,19 +55,23 @@ def cargar_features(path: Path = PROCESSED_DATA_DIR):
 
 
 # ----------------------------------------------------------------------------- pipelines
-def preprocesador(num: list, cat: list, lineal: bool) -> ColumnTransformer:
-    """Lineal: mediana + escalado y one-hot. Árboles: mediana y códigos ordinales."""
+def preprocesador(num: list, cat: list, lineal: bool, min_frecuencia=None) -> ColumnTransformer:
+    """Lineal: mediana + escalado y one-hot. Árboles: mediana y códigos ordinales.
+
+    `min_frecuencia`: las categorías con menos casos EN LOS DATOS DE AJUSTE se agrupan como
+    "infrecuentes" (agrupación de categorías raras dentro de cada pliegue, sin fuga)."""
     if lineal:
         pn = Pipeline([("imp", SimpleImputer(strategy="median", add_indicator=True)),
                        ("esc", StandardScaler())])
         pc = Pipeline([("imp", SimpleImputer(strategy="constant", fill_value="faltante")),
                        ("ohe", OneHotEncoder(handle_unknown="infrequent_if_exist",
-                                             min_frequency=30, sparse_output=False))])
+                                             min_frequency=min_frecuencia or 30,
+                                             sparse_output=False))])
     else:
         pn = SimpleImputer(strategy="median")
         pc = Pipeline([("imp", SimpleImputer(strategy="constant", fill_value="faltante")),
                        ("ord", OrdinalEncoder(handle_unknown="use_encoded_value",
-                                              unknown_value=-1))])
+                                              unknown_value=-1, min_frequency=min_frecuencia))])
     return ColumnTransformer([("num", pn, num), ("cat", pc, cat)], verbose_feature_names_out=False)
 
 
@@ -86,8 +90,10 @@ def estimador(nombre: str, tarea: str, **params):
     raise ValueError(nombre)
 
 
-def construir_pipeline(nombre: str, tarea: str, num: list, cat: list, **params) -> Pipeline:
-    return Pipeline([("prep", preprocesador(num, cat, lineal=nombre == "lineal")),
+def construir_pipeline(nombre: str, tarea: str, num: list, cat: list, min_frecuencia=None,
+                       **params) -> Pipeline:
+    return Pipeline([("prep", preprocesador(num, cat, lineal=nombre == "lineal",
+                                            min_frecuencia=min_frecuencia)),
                      ("modelo", estimador(nombre, tarea, **params))])
 
 
