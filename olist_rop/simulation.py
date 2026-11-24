@@ -106,11 +106,14 @@ def pools_lead_time(ped_eval: pd.DataFrame, categoria: str, dias, ventana: int =
 
 
 # ----------------------------------------------------------------------------- simulación
-def simular(L, sL, dhat, sdd, D, U, pools, z, q_dias, inv0, warmup):
+def simular(L, sL, dhat, sdd, D, U, pools, z, q_dias, inv0, warmup, rop=None):
     """Simula R réplicas en paralelo. D: (R, H) demanda; U: (R, H) uniformes para elegir el
-    lead time real del pool del día. Devuelve un dict de arrays (R,) con las métricas."""
+    lead time real del pool del día. Devuelve un dict de arrays (R,) con las métricas.
+    Si se pasa `rop` (serie de H valores), se usa en lugar de la fórmula D0 (L, sL y z se ignoran)."""
     R, H = D.shape
-    rop = dhat * L + z * np.sqrt(L * sdd ** 2 + dhat ** 2 * sL ** 2)
+    if rop is None:
+        rop = dhat * L + z * np.sqrt(L * sdd ** 2 + dhat ** 2 * sL ** 2)
+    rop = np.asarray(rop, float)
     q = np.maximum(1.0, np.ceil(dhat * q_dias))
     max_lt = int(np.ceil(max(p.max() for p in pools))) + 2
     llegadas = np.zeros((R, H + max_lt + 1))

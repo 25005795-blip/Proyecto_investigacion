@@ -1,0 +1,41 @@
+{
+  "paso": 3,
+  "criterio": "Reducción95 promedio vs clásica en S1–S2 (17 categorías, Q = 14)",
+  "finalista": {
+    "familia": "xgboost_aft",
+    "nombre": "XGBoost AFT (supervivencia)",
+    "hiperparametros": {
+      "n_estimators": 200,
+      "eta": 0.024092733490890122,
+      "max_depth": 3,
+      "min_child_weight": 1.2022384077150725,
+      "subsample": 0.6527697604998082,
+      "colsample_bytree": 0.9439783450707989,
+      "lambda": 10.978717534838434,
+      "aft_loss_distribution_scale": 0.5100874944341256
+    },
+    "comunes": {
+      "objetivo": "rel",
+      "vida_media": 240,
+      "ventana": 180
+    },
+    "pinball_cv": 1.438120836074762,
+    "pinball_desv": 0.09344285230046225,
+    "MAE_cv": 4.06903493890141,
+    "sesgo_cv": -1.78205456946338,
+    "cobertura_80_cv": 0.8521085583208806,
+    "vs_regla_pct": -6.809386716494014
+  },
+  "variante": "D0",
+  "formula": "D0",
+  "suavizado_D3": {
+    "alfa_sube": 0.5,
+    "alfa_baja": 0.1
+  },
+  "piso_D4": 0.7,
+  "sorteos_D1": 4000,
+  "reduccion95_cv": -1.8848844202311978,
+  "reduccion95_S1": -2.8371730867772698,
+  "reduccion95_S2": -0.5358088092909292,
+  "politica_control_S5": "clasica|D0"
+}
