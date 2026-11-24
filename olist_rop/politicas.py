@@ -82,19 +82,43 @@ def rop_series(formula, dhat, sdd, L, sL, z_grid, eps):
 
 
 # ----------------------------------------------------------------------------- métrica principal
+def _cruce(z, csl, objetivo):
+    """Orden por z y posición (k, w) donde el servicio monótono cruza `objetivo`; None si no llega."""
+    o = np.argsort(z)
+    c = np.maximum.accumulate(np.nan_to_num(np.asarray(csl, float)[o]))
+    if c[-1] < objetivo:
+        return o, None
+    k = int(np.argmax(c >= objetivo))
+    if k == 0:
+        return o, (0, 0.0)
+    return o, (k, (objetivo - c[k - 1]) / (c[k] - c[k - 1]))
+
+
+def _interp(v, kw):
+    k, w = kw
+    return float(v[0]) if k == 0 else float(v[k - 1] + w * (v[k] - v[k - 1]))
+
+
 def inv_para_servicio(z, inv, csl, objetivo: float = PR.OBJETIVO_SERVICIO) -> float:
     """Inventario promedio con el que la curva (inventario, servicio) — ordenada por z, con
     el servicio forzado monótono — alcanza `objetivo`. NaN si no lo alcanza con el z máximo."""
-    o = np.argsort(z)
-    inv, csl = np.asarray(inv, float)[o], np.maximum.accumulate(np.nan_to_num(np.asarray(csl, float)[o]))
-    inv = np.maximum.accumulate(inv)
-    if csl[-1] < objetivo:
+    o, kw = _cruce(z, csl, objetivo)
+    if kw is None:
         return np.nan
-    k = int(np.argmax(csl >= objetivo))
-    if k == 0:
-        return float(inv[0])
-    w = (objetivo - csl[k - 1]) / (csl[k] - csl[k - 1])
-    return float(inv[k - 1] + w * (inv[k] - inv[k - 1]))
+    return _interp(np.maximum.accumulate(np.asarray(inv, float)[o]), kw)
+
+
+def metrica_en_servicio(z, csl, valores, objetivo: float = PR.OBJETIVO_SERVICIO) -> float:
+    """Valor de otra métrica (quiebres, fill rate, ...) en el punto donde se alcanza `objetivo`."""
+    o, kw = _cruce(z, csl, objetivo)
+    return np.nan if kw is None else _interp(np.asarray(valores, float)[o], kw)
+
+
+def z_para_servicio(z, csl, objetivo: float = PR.OBJETIVO_SERVICIO) -> float:
+    """z que alcanza `objetivo` en la curva (interpolado); el z máximo si no se alcanza."""
+    o, kw = _cruce(z, csl, objetivo)
+    zs = np.asarray(z, float)[o]
+    return float(zs[-1]) if kw is None else _interp(zs, kw)
 
 
 # ----------------------------------------------------------------------------- insumos por periodo

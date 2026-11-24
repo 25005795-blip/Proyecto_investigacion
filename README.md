@@ -23,6 +23,7 @@ Investigación en Data Science — 8vo. trimestre. Equipo: Catu Mux, Ochoa, Garc
 | `11.0-eq-validacion-temporal-linea-base` | Paso 1: módulo de validación cruzada temporal (`olist_rop/modeling/cv.py`) y línea base en los pliegues de 2017 |
 | `12.0-eq-comparacion-modelos` | Paso 2: búsqueda Optuna (11 familias, validación cruzada I1–I3), comparación contra la regla del plazo y 3 finalistas (`models/finalistas_paso2.json`) |
 | `13.0-eq-seleccion-variante-rop` | Paso 3: simulación en S1–S2 de 3 finalistas × 7 variantes del ROP + controles; política congelada en `models/politica_paso3.json` |
+| `14.0-eq-evaluacion-final-2018` | Paso 4: evaluación única en B1–B4 (2018), prueba principal (modelo mixto), secundarias con Holm, costos y sensibilidades |
 
 ## Organización del proyecto (cookiecutter-data-science v2)
 
