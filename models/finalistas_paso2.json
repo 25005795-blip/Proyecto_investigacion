@@ -1,0 +1,75 @@
+{
+  "criterio": "pinball medio (τ 0.5/0.9/0.95) en pliegues I1–I3",
+  "referencia_regla": 1.5432035324198239,
+  "finalistas": [
+    {
+      "familia": "xgboost_aft",
+      "nombre": "XGBoost AFT (supervivencia)",
+      "hiperparametros": {
+        "n_estimators": 200,
+        "eta": 0.024092733490890122,
+        "max_depth": 3,
+        "min_child_weight": 1.2022384077150725,
+        "subsample": 0.6527697604998082,
+        "colsample_bytree": 0.9439783450707989,
+        "lambda": 10.978717534838434,
+        "aft_loss_distribution_scale": 0.5100874944341256
+      },
+      "comunes": {
+        "objetivo": "rel",
+        "vida_media": 240,
+        "ventana": 180
+      },
+      "pinball_cv": 1.438120836074762,
+      "pinball_desv": 0.09344285230046225,
+      "MAE_cv": 4.06903493890141,
+      "sesgo_cv": -1.78205456946338,
+      "cobertura_80_cv": 0.8521085583208806,
+      "vs_regla_pct": -6.809386716494014
+    },
+    {
+      "familia": "qrf",
+      "nombre": "Random Forest cuantílico",
+      "hiperparametros": {
+        "max_features": 0.2110033336609682,
+        "min_samples_leaf": 88,
+        "max_depth": 20
+      },
+      "comunes": {
+        "objetivo": "abs",
+        "vida_media": null,
+        "ventana": 365
+      },
+      "pinball_cv": 1.5441838288396577,
+      "pinball_desv": 0.15729835707021075,
+      "MAE_cv": 4.333475912598671,
+      "sesgo_cv": -2.731418187331688,
+      "cobertura_80_cv": 0.7683843468441528,
+      "vs_regla_pct": 0.06352346914970664
+    },
+    {
+      "familia": "lightgbm",
+      "nombre": "LightGBM",
+      "hiperparametros": {
+        "n_estimators": 200,
+        "learning_rate": 0.013719443842270545,
+        "num_leaves": 41,
+        "min_child_samples": 227,
+        "subsample": 0.8669062698229271,
+        "colsample_bytree": 0.4232624119810162,
+        "reg_lambda": 0.002540114459797689
+      },
+      "comunes": {
+        "objetivo": "abs",
+        "vida_media": 240,
+        "ventana": 365
+      },
+      "pinball_cv": 1.5607472393729542,
+      "pinball_desv": 0.1079654735712563,
+      "MAE_cv": 4.585751395700965,
+      "sesgo_cv": -3.5122020688704976,
+      "cobertura_80_cv": 0.8803266336498349,
+      "vs_regla_pct": 1.13683688409012
+    }
+  ]
+}

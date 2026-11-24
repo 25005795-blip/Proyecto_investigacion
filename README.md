@@ -21,6 +21,7 @@ Investigación en Data Science — 8vo. trimestre. Equipo: Catu Mux, Ochoa, Garc
 | `9.0-eq-pruebas-hipotesis` | H1 a igual inventario (Wilcoxon + Holm, IC bootstrap), precisión vs servicio objetivo, costo total en 12 escenarios y sensibilidad (Q, panel, referencia) |
 | `10.0-eq-protocolo-etapa2` | Protocolo preregistrado de la etapa 2: H1 = inventario necesario para 95 % de servicio, validación cruzada temporal en tres niveles, 17 categorías |
 | `11.0-eq-validacion-temporal-linea-base` | Paso 1: módulo de validación cruzada temporal (`olist_rop/modeling/cv.py`) y línea base en los pliegues de 2017 |
+| `12.0-eq-comparacion-modelos` | Paso 2: búsqueda Optuna (11 familias, validación cruzada I1–I3), comparación contra la regla del plazo y 3 finalistas (`models/finalistas_paso2.json`) |
 
 ## Organización del proyecto (cookiecutter-data-science v2)
 
